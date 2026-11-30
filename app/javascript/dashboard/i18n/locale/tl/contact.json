@@ -1,8 +1,9 @@
 {
   "CONTACT_PANEL": {
     "NOT_AVAILABLE": "Hindi magagamit",
-    "EMAIL_ADDRESS": "Email Address",
+    "EMAIL_ADDRESS": "Alamat ng email",
     "PHONE_NUMBER": "Numero ng Telepono",
+    "WHATSAPP_USERNAME": "WhatsApp username",
     "IDENTIFIER": "Tagakilala",
     "COPY_SUCCESSFUL": "Matagumpay na nakopya sa clipboard",
     "COMPANY": "Kumpanya",
@@ -11,7 +12,7 @@
     "CONVERSATION_TITLE": "Mga Detalye ng Usapan",
     "VIEW_PROFILE": "Tingnan ang profile",
     "BROWSER": "Browser",
-    "OS": "Operating System",
+    "OS": "Sistema ng pagpapatakbo",
     "INITIATED_FROM": "Nagsimula mula sa",
     "INITIATED_AT": "Nagsimula noong",
     "IP_ADDRESS": "IP Address",
@@ -20,12 +21,16 @@
     "CALL": "Tawagan",
     "CALL_INITIATED": "Tinutawagan ang kontak…",
     "CALL_FAILED": "Hindi masimulan ang tawag. Pakisubukang muli.",
+    "WHATSAPP_CALL_PERMISSION_REQUESTED": "Sent a call permission request to the contact. Try again once they accept.",
+    "WHATSAPP_CALL_PERMISSION_PENDING": "Call permission request already sent recently. Try again once the contact accepts.",
+    "CLICK_TO_EDIT": "Click to edit",
     "VOICE_INBOX_PICKER": {
       "TITLE": "Pumili ng voice inbox"
     },
     "CONVERSATIONS": {
       "NO_RECORDS_FOUND": "Walang mga naunang pag-uusap na kaugnay sa taong ito.",
-      "TITLE": "Mga Naunang Pag-uusap"
+      "TITLE": "Mga Naunang Pag-uusap",
+      "VIEW_ALL": "View all conversations"
     },
     "LABELS": {
       "CONTACT": {
@@ -95,7 +100,7 @@
       },
       "EMAIL_ADDRESS": {
         "PLACEHOLDER": "Ilagay ang email address ng contact",
-        "LABEL": "Email Address",
+        "LABEL": "Alamat ng email",
         "DUPLICATE": "Ang email address na ito ay ginagamit na para sa ibang kontak.",
         "ERROR": "Mangyaring maglagay ng wastong email address."
       },
@@ -315,25 +320,6 @@
         "BLOCK_ERROR_MESSAGE": "Hindi ma-block ang kontak. Pakisubukang muli mamaya.",
         "UNBLOCK_SUCCESS_MESSAGE": "Matagumpay na na-unblock ang kontak na ito",
         "UNBLOCK_ERROR_MESSAGE": "Hindi ma-unblock ang kontak. Pakisubukang muli mamaya.",
-        "IMPORT_CONTACT": {
-          "TITLE": "Mag-import ng mga kontak",
-          "DESCRIPTION": "Mag-import ng mga kontak gamit ang isang CSV file.",
-          "DOWNLOAD_LABEL": "I-download ang isang halimbawang csv.",
-          "LABEL": "CSV File:",
-          "CHOOSE_FILE": "Pumili ng file",
-          "CHANGE": "Palitan",
-          "CANCEL": "Kanselahin",
-          "IMPORT": "I-import",
-          "SUCCESS_MESSAGE": "Ipapaalam sa iyo sa pamamagitan ng email kapag natapos na ang pag-import.",
-          "ERROR_MESSAGE": "Nagkaroon ng error, pakisubukang muli"
-        },
-        "EXPORT_CONTACT": {
-          "TITLE": "I-export ang mga kontak",
-          "DESCRIPTION": "Mabilis na i-export ang isang csv file na may kumpletong detalye ng iyong mga kontak",
-          "CONFIRM": "I-export",
-          "SUCCESS_MESSAGE": "Nagsimula na ang pag-export. Makakatanggap ka ng abiso sa email kapag handa na ang export file para i-download.",
-          "ERROR_MESSAGE": "Nagkaroon ng error, pakisubukang muli"
-        },
         "SORT_BY": {
           "LABEL": "Ayusin ayon sa",
           "OPTIONS": {
@@ -385,6 +371,7 @@
       "IDENTIFIER": "Tagakilanlan",
       "COUNTRY": "Bansa",
       "CITY": "Lungsod",
+      "COMPANY": "Kumpanya",
       "CREATED_AT": "Nilikhang noong",
       "LAST_ACTIVITY": "Huling aktibidad",
       "REFERER_LINK": "Link ng nag-refer",
@@ -399,6 +386,8 @@
       },
       "TITLE": "I-filter ang mga kontak",
       "EDIT_SEGMENT": "I-edit ang bahagi",
+      "INVALID_SEGMENT": "This segment has an invalid filter. Edit the segment to fix it.",
+      "LOAD_ERROR": "Could not load filtered contacts. Try again.",
       "SEGMENT": {
         "LABEL": "Pangalan ng bahagi",
         "INPUT_PLACEHOLDER": "Ilagay ang pangalan ng bahagi"
@@ -457,6 +446,9 @@
           "INSTAGRAM": {
             "PLACEHOLDER": "Magdagdag ng Instagram"
           },
+          "WHATSAPP": {
+            "PLACEHOLDER": "Add WhatsApp"
+          },
           "TELEGRAM": {
             "PLACEHOLDER": "Magdagdag ng Telegram"
           },
@@ -506,6 +498,7 @@
         "ATTRIBUTES": "Mga Katangian",
         "HISTORY": "Kasaysayan",
         "NOTES": "Mga Tala",
+        "MEDIA": "Media",
         "MERGE": "Pagsamahin"
       },
       "HISTORY": {
@@ -581,8 +574,11 @@
   },
   "CONTACTS_BULK_ACTIONS": {
     "ASSIGN_LABELS": "Magtalaga ng mga label",
+    "REMOVE_LABELS": "Remove Labels",
     "ASSIGN_LABELS_SUCCESS": "Matagumpay na naitalaga ang mga label.",
     "ASSIGN_LABELS_FAILED": "Nabigong italaga ang mga label",
+    "REMOVE_LABELS_SUCCESS": "Labels removed successfully.",
+    "REMOVE_LABELS_FAILED": "Failed to remove labels",
     "DESCRIPTION": "Piliin ang mga label na nais mong idagdag sa mga napiling contact.",
     "NO_LABELS_FOUND": "Walang magagamit na mga label pa.",
     "SELECTED_COUNT": "{count} napili",
@@ -603,6 +599,9 @@
   "COMPOSE_NEW_CONVERSATION": {
     "CONTACT_SEARCH": {
       "ERROR_MESSAGE": "Hindi namin makumpleto ang paghahanap. Pakisubukang muli."
+    },
+    "CONTACT_CREATE": {
+      "ERROR_MESSAGE": "We couldn’t create the contact. Please try again."
     },
     "FORM": {
       "GO_TO_CONVERSATION": "Tingnan",

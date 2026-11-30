@@ -2,14 +2,15 @@ tags:
   - Messages
 operationId: update-a-conversation-message
 summary: Update a message
+security:
+  - userBearerAuth: []
+  - userApiKey: []
 description: |
-  Update a message in a conversation. You can update the message content, status (for API inboxes only), or remove attachments.
+  Update a message in a conversation. You can update the message content and content attributes, remove its attachments, or report its delivery status.
 
-  **Note:** All parameters are optional. The `remove_attachments` parameter defaults to false if not provided, ensuring backward compatibility with existing API clients.
-parameters:
-  - $ref: '#/components/parameters/account_id'
-  - $ref: '#/components/parameters/conversation_id'
-  - $ref: '#/components/parameters/message_id'
+  Status updates are available only for messages in API channel inboxes, where your own system delivers messages and reports what happened. A message already marked `read` cannot be moved back to `delivered`. When reporting a failure, include `external_error` with the reason, which is shown to the agent along with the failed indicator.
+
+  All parameters are optional. `remove_attachments` defaults to false.
 requestBody:
   required: false
   content:
@@ -28,7 +29,7 @@ requestBody:
         update_status:
           summary: Update message status (API inboxes only)
           value:
-            status: "sent"
+            status: "delivered"
         combined:
           summary: Update content and remove attachments
           value:
@@ -40,8 +41,24 @@ responses:
     content:
       application/json:
         schema:
-          $ref: '#/components/schemas/message'
+          allOf:
+            - $ref: '#/components/schemas/generic_id'
+            - $ref: '#/components/schemas/message'
   '401':
     description: Unauthorized
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
+  '403':
+    description: A status update was requested for a message outside an API channel inbox
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'
   '404':
-    description: Message not found
+    description: The message or conversation does not exist in the account
+    content:
+      application/json:
+        schema:
+          $ref: '#/components/schemas/bad_request_error'

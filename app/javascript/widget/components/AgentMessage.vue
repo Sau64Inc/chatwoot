@@ -8,6 +8,7 @@ import VideoBubble from 'widget/components/VideoBubble.vue';
 import FileBubble from 'widget/components/FileBubble.vue';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import { MESSAGE_TYPE } from 'widget/helpers/constants';
+import { isAutoTranslatedReply } from 'widget/helpers/translations';
 import configMixin from '../mixins/configMixin';
 import messageMixin from '../mixins/messageMixin';
 import { isASubmittedFormMessage } from 'shared/helpers/MessageTypeHelper';
@@ -53,7 +54,6 @@ export default {
       ) {
         return false;
       }
-      // Mostrar el texto efectivo que verá el contacto (fallback a content)
       return this.displayedText;
     },
     readableTime() {
@@ -140,12 +140,21 @@ export default {
     hasReplyTo() {
       return this.replyTo && (this.replyTo.content || this.replyTo.attachments);
     },
-    // Nuevo: texto mostrado al contacto con fallback a content
     displayedText() {
-      const { message } = this;
       return (
-        this.message?.content_attributes?.contact_view_text || message.content
+        this.messageContentAttributes.contact_view_text || this.message.content
       );
+    },
+    isAwaitingTranslation() {
+      const { translation_pending, contact_view_state, contact_view_text } =
+        this.messageContentAttributes;
+      return (
+        !!translation_pending ||
+        (contact_view_state === 'translating' && !contact_view_text)
+      );
+    },
+    isAutoTranslated() {
+      return isAutoTranslatedReply(this.message);
     },
   },
   watch: {
@@ -211,6 +220,8 @@ export default {
               :message-id="message.id"
               :message-type="messageType"
               :message="displayedText"
+              :translating="isAwaitingTranslation"
+              :translated="isAutoTranslated"
             />
             <div
               v-if="hasAttachments"
@@ -256,9 +267,10 @@ export default {
         </div>
         <p
           v-if="message.showAvatar || hasRecordedResponse"
-          v-dompurify-html="agentName"
           class="agent-name text-n-slate-11"
-        />
+        >
+          {{ agentName }}
+        </p>
       </div>
     </div>
 

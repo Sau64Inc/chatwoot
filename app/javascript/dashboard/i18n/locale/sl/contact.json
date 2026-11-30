@@ -3,6 +3,7 @@
     "NOT_AVAILABLE": "Ni na voljo",
     "EMAIL_ADDRESS": "Email Address",
     "PHONE_NUMBER": "Telefonska številka",
+    "WHATSAPP_USERNAME": "WhatsApp username",
     "IDENTIFIER": "Identifikator",
     "COPY_SUCCESSFUL": "Uspešno kopirano v odložišče",
     "COMPANY": "Podjetje",
@@ -10,7 +11,7 @@
     "BROWSER_LANGUAGE": "Jezik brskalnika",
     "CONVERSATION_TITLE": "Podrobnosti pogovora",
     "VIEW_PROFILE": "Ogled profila",
-    "BROWSER": "Browser",
+    "BROWSER": "Brskalnik",
     "OS": "Operacijski sistem",
     "INITIATED_FROM": "Začetek iz",
     "INITIATED_AT": "Začeto ob",
@@ -20,12 +21,16 @@
     "CALL": "Pokliči",
     "CALL_INITIATED": "Calling the contact…",
     "CALL_FAILED": "Klica ni bilo mogoče začeti. Poskusite znova.",
+    "WHATSAPP_CALL_PERMISSION_REQUESTED": "Sent a call permission request to the contact. Try again once they accept.",
+    "WHATSAPP_CALL_PERMISSION_PENDING": "Call permission request already sent recently. Try again once the contact accepts.",
+    "CLICK_TO_EDIT": "Click to edit",
     "VOICE_INBOX_PICKER": {
       "TITLE": "Izberi glasovni predal"
     },
     "CONVERSATIONS": {
       "NO_RECORDS_FOUND": "S tem stikom ni povezanih nobenih prejšnjih pogovorov.",
-      "TITLE": "Previous Conversations"
+      "TITLE": "Prejšnji pogovori",
+      "VIEW_ALL": "View all conversations"
     },
     "LABELS": {
       "CONTACT": {
@@ -50,7 +55,7 @@
     "MUTED_SUCCESS": "Ta stik je bil uspešno blokiran. O prihodnjih pogovorih ne boste obveščeni.",
     "UNMUTED_SUCCESS": "Ta stik je bil uspešno odklenjen.",
     "SEND_TRANSCRIPT": "Pošlji prepis",
-    "EDIT_LABEL": "Edit",
+    "EDIT_LABEL": "Uredi",
     "SIDEBAR_SECTIONS": {
       "CUSTOM_ATTRIBUTES": "Lastne lastnosti",
       "CONTACT_LABELS": "Oznake stika",
@@ -315,25 +320,6 @@
         "BLOCK_ERROR_MESSAGE": "Ni mogoče blokirati stika. Poskusite znova pozneje.",
         "UNBLOCK_SUCCESS_MESSAGE": "Blokada stika je bila uspešno odstranjena",
         "UNBLOCK_ERROR_MESSAGE": "Ni mogoče odstraniti blokade stika. Poskusite znova pozneje.",
-        "IMPORT_CONTACT": {
-          "TITLE": "Uvozi stike",
-          "DESCRIPTION": "Uvozi stike prek CSV datoteke.",
-          "DOWNLOAD_LABEL": "Prenesite vzorčno datoteko za uvoz.",
-          "LABEL": "CSV datoteka:",
-          "CHOOSE_FILE": "Izberi datoteko",
-          "CHANGE": "Spremeni",
-          "CANCEL": "Prekliči",
-          "IMPORT": "Uvozi",
-          "SUCCESS_MESSAGE": "O uvozu boste obveščeni po e-pošti, ko bo postopek končan.",
-          "ERROR_MESSAGE": "Prišlo je do napake, prosimo, poskusite znova"
-        },
-        "EXPORT_CONTACT": {
-          "TITLE": "Izvozi stike",
-          "DESCRIPTION": "Hitro izvozite datoteko s podrobnimi podatki o svojih stikih",
-          "CONFIRM": "Izvozi",
-          "SUCCESS_MESSAGE": "Izvoz je v teku. O tem boste obveščeni po e-pošti, ko bo datoteka za izvoz pripravljena za prenos.",
-          "ERROR_MESSAGE": "Prišlo je do napake, prosimo, poskusite znova"
-        },
         "SORT_BY": {
           "LABEL": "Razvrsti po",
           "OPTIONS": {
@@ -385,6 +371,7 @@
       "IDENTIFIER": "Identifikator",
       "COUNTRY": "Država",
       "CITY": "Mesto",
+      "COMPANY": "Podjetje",
       "CREATED_AT": "Ustvarjeno ob",
       "LAST_ACTIVITY": "Zadnja aktivnost",
       "REFERER_LINK": "Napotitvena povezava",
@@ -399,6 +386,8 @@
       },
       "TITLE": "Filtriraj stike",
       "EDIT_SEGMENT": "Uredi segment",
+      "INVALID_SEGMENT": "This segment has an invalid filter. Edit the segment to fix it.",
+      "LOAD_ERROR": "Could not load filtered contacts. Try again.",
       "SEGMENT": {
         "LABEL": "Ime segmenta",
         "INPUT_PLACEHOLDER": "Vnesite ime segmenta"
@@ -457,6 +446,9 @@
           "INSTAGRAM": {
             "PLACEHOLDER": "Dodaj Instagram"
           },
+          "WHATSAPP": {
+            "PLACEHOLDER": "Add WhatsApp"
+          },
           "TELEGRAM": {
             "PLACEHOLDER": "Dodaj Telegram"
           },
@@ -506,6 +498,7 @@
         "ATTRIBUTES": "Atributi",
         "HISTORY": "Zgodovina",
         "NOTES": "Beležke",
+        "MEDIA": "Media",
         "MERGE": "Združi"
       },
       "HISTORY": {
@@ -581,8 +574,11 @@
   },
   "CONTACTS_BULK_ACTIONS": {
     "ASSIGN_LABELS": "Dodeli oznake",
+    "REMOVE_LABELS": "Remove Labels",
     "ASSIGN_LABELS_SUCCESS": "Oznake so bile uspešno dodeljene.",
     "ASSIGN_LABELS_FAILED": "Dodeljevanje oznak ni uspelo",
+    "REMOVE_LABELS_SUCCESS": "Labels removed successfully.",
+    "REMOVE_LABELS_FAILED": "Failed to remove labels",
     "DESCRIPTION": "Izberite oznake, ki jih želite dodati izbranim stikom.",
     "NO_LABELS_FOUND": "Še ni na voljo nobenih oznak.",
     "SELECTED_COUNT": "{count} izbranih",
@@ -603,6 +599,9 @@
   "COMPOSE_NEW_CONVERSATION": {
     "CONTACT_SEARCH": {
       "ERROR_MESSAGE": "Iskanja ni bilo mogoče dokončati. Poskusite znova."
+    },
+    "CONTACT_CREATE": {
+      "ERROR_MESSAGE": "We couldn’t create the contact. Please try again."
     },
     "FORM": {
       "GO_TO_CONVERSATION": "Poglej",

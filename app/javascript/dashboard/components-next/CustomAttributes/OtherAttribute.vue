@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { useVuelidate } from '@vuelidate/core';
 import { required } from '@vuelidate/validators';
 import { isValidURL } from 'dashboard/helper/URLHelper.js';
+import { isSafeHttpLink } from 'shared/helpers/documentHelper';
 import { getRegexp } from 'shared/helpers/Validators';
 
 import Input from 'dashboard/components-next/input/Input.vue';
@@ -31,6 +32,10 @@ const isAttributeTypeLink = computed(
   () => props.attribute.attributeDisplayType === 'link'
 );
 
+const isLinkValue = computed(
+  () => isAttributeTypeLink.value && isSafeHttpLink(props.attribute.value)
+);
+
 const isAttributeTypeText = computed(
   () => props.attribute.attributeDisplayType === 'text'
 );
@@ -49,7 +54,11 @@ const rules = computed(() => ({
       props.attribute.regexPattern && {
         regexValidation: value => {
           if (!value) return true;
-          return getRegexp(props.attribute.regexPattern).test(value);
+          try {
+            return getRegexp(props.attribute.regexPattern).test(value);
+          } catch {
+            return false;
+          }
         },
       }),
   },
@@ -134,7 +143,7 @@ const handleInputUpdate = async () => {
       @click="toggleEditValue(!isEditingView)"
     >
       <a
-        v-if="isAttributeTypeLink && attribute.value && isEditingView"
+        v-if="isLinkValue && isEditingView"
         :href="attribute.value"
         target="_blank"
         rel="noopener noreferrer"
@@ -187,7 +196,7 @@ const handleInputUpdate = async () => {
         :message="attributeErrorMessage"
         :message-type="hasError ? 'error' : 'info'"
         custom-input-class="h-8 ltr:rounded-r-none rtl:rounded-l-none"
-        @keyup.enter="handleInputUpdate"
+        @enter="handleInputUpdate"
       />
       <Button
         icon="i-lucide-check"
