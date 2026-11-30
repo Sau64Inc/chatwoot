@@ -3,6 +3,7 @@
     "NOT_AVAILABLE": "Nuk është në dispozicion",
     "EMAIL_ADDRESS": "Email Address",
     "PHONE_NUMBER": "Numri i telefonit",
+    "WHATSAPP_USERNAME": "WhatsApp username",
     "IDENTIFIER": "Identifikuesi",
     "COPY_SUCCESSFUL": "Kopjuar në kujtesën e përkohshme me sukses",
     "COMPANY": "Kompania",
@@ -20,12 +21,16 @@
     "CALL": "Telefono",
     "CALL_INITIATED": "Duke thirrur kontaktin…",
     "CALL_FAILED": "Nuk mund të fillohet thirrja. Ju lutemi provoni përsëri.",
+    "WHATSAPP_CALL_PERMISSION_REQUESTED": "Sent a call permission request to the contact. Try again once they accept.",
+    "WHATSAPP_CALL_PERMISSION_PENDING": "Call permission request already sent recently. Try again once the contact accepts.",
+    "CLICK_TO_EDIT": "Click to edit",
     "VOICE_INBOX_PICKER": {
       "TITLE": "Zgjidhni një inbox të zërit"
     },
     "CONVERSATIONS": {
       "NO_RECORDS_FOUND": "Nuk ka biseda të mëparshme të lidhura me këtë kontakt.",
-      "TITLE": "Bisedat e Mëparshme"
+      "TITLE": "Bisedat e Mëparshme",
+      "VIEW_ALL": "View all conversations"
     },
     "LABELS": {
       "CONTACT": {
@@ -315,25 +320,6 @@
         "BLOCK_ERROR_MESSAGE": "Nuk mund të bllokohet kontakti. Ju lutemi provoni përsëri më vonë.",
         "UNBLOCK_SUCCESS_MESSAGE": "Ky kontakt është zhbllokuar me sukses",
         "UNBLOCK_ERROR_MESSAGE": "Nuk mund të zhbllokohet kontakti. Ju lutemi provoni përsëri më vonë.",
-        "IMPORT_CONTACT": {
-          "TITLE": "Importo kontaktet",
-          "DESCRIPTION": "Importo kontaktet përmes një skedari CSV.",
-          "DOWNLOAD_LABEL": "Download a sample csv.",
-          "LABEL": "Skedari CSV:",
-          "CHOOSE_FILE": "Zgjidh skedarin",
-          "CHANGE": "Ndrysho",
-          "CANCEL": "Anulo",
-          "IMPORT": "Importo",
-          "SUCCESS_MESSAGE": "Do të njoftoheni me email kur importimi të përfundojë.",
-          "ERROR_MESSAGE": "Ndodhi një gabim, ju lutemi provoni përsëri"
-        },
-        "EXPORT_CONTACT": {
-          "TITLE": "Eksporto kontaktet",
-          "DESCRIPTION": "Eksporto shpejt një skedar csv me detaje të plota të kontakteve tuaja",
-          "CONFIRM": "Eksporto",
-          "SUCCESS_MESSAGE": "Eksportimi është në proces. Do të njoftoheni me email kur skedari i eksportit të jetë gati për shkarkim.",
-          "ERROR_MESSAGE": "Ndodhi një gabim, ju lutemi provoni përsëri"
-        },
         "SORT_BY": {
           "LABEL": "Rendit sipas",
           "OPTIONS": {
@@ -385,6 +371,7 @@
       "IDENTIFIER": "Identifikuesi",
       "COUNTRY": "Shteti",
       "CITY": "Qyteti",
+      "COMPANY": "Kompania",
       "CREATED_AT": "Krijuar më",
       "LAST_ACTIVITY": "Aktiviteti i fundit",
       "REFERER_LINK": "Lidhja referuese",
@@ -399,6 +386,8 @@
       },
       "TITLE": "Filtro kontaktet",
       "EDIT_SEGMENT": "Ndrysho segmentin",
+      "INVALID_SEGMENT": "This segment has an invalid filter. Edit the segment to fix it.",
+      "LOAD_ERROR": "Could not load filtered contacts. Try again.",
       "SEGMENT": {
         "LABEL": "Emri i segmentit",
         "INPUT_PLACEHOLDER": "Shkruani emrin e segmentit"
@@ -457,6 +446,9 @@
           "INSTAGRAM": {
             "PLACEHOLDER": "Add Instagram"
           },
+          "WHATSAPP": {
+            "PLACEHOLDER": "Add WhatsApp"
+          },
           "TELEGRAM": {
             "PLACEHOLDER": "Shto Telegram"
           },
@@ -506,6 +498,7 @@
         "ATTRIBUTES": "Karakteristika",
         "HISTORY": "Historia",
         "NOTES": "Shënime",
+        "MEDIA": "Media",
         "MERGE": "Bashko"
       },
       "HISTORY": {
@@ -581,8 +574,11 @@
   },
   "CONTACTS_BULK_ACTIONS": {
     "ASSIGN_LABELS": "Cakto Etiketa",
+    "REMOVE_LABELS": "Remove Labels",
     "ASSIGN_LABELS_SUCCESS": "Etiketat u caktuan me sukses.",
     "ASSIGN_LABELS_FAILED": "Dështoi caktimi i etiketave",
+    "REMOVE_LABELS_SUCCESS": "Labels removed successfully.",
+    "REMOVE_LABELS_FAILED": "Failed to remove labels",
     "DESCRIPTION": "Zgjidhni etiketat që dëshironi të shtoni te kontaktet e zgjedhura.",
     "NO_LABELS_FOUND": "Nuk ka etiketa të disponueshme ende.",
     "SELECTED_COUNT": "{count} i/e zgjedhur",
@@ -603,6 +599,9 @@
   "COMPOSE_NEW_CONVERSATION": {
     "CONTACT_SEARCH": {
       "ERROR_MESSAGE": "Nuk mundëm të përfundojmë kërkimin. Ju lutemi provoni përsëri."
+    },
+    "CONTACT_CREATE": {
+      "ERROR_MESSAGE": "We couldn’t create the contact. Please try again."
     },
     "FORM": {
       "GO_TO_CONVERSATION": "Shiko",

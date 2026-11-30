@@ -1,6 +1,8 @@
 class Api::V1::Widget::MessagesController < Api::V1::Widget::BaseController
+  before_action :prevent_reply_to_resolved_conversation, only: [:create]
   before_action :set_conversation, only: [:create]
   before_action :set_message, only: [:update]
+  before_action :prevent_expired_csat_survey_update, only: [:update]
 
   def index
     @messages = conversation.nil? ? [] : message_finder.perform
@@ -15,9 +17,10 @@ class Api::V1::Widget::MessagesController < Api::V1::Widget::BaseController
   def update
     if @message.content_type == 'input_email'
       @message.update!(submitted_email: contact_email)
-      ContactIdentifyAction.new(
+      @contact = ContactIdentifyAction.new(
         contact: @contact,
         params: { email: contact_email, name: contact_name },
+        contact_inbox: @contact_inbox,
         retain_original_contact_name: true
       ).perform
     else
@@ -42,8 +45,32 @@ class Api::V1::Widget::MessagesController < Api::V1::Widget::BaseController
     end
   end
 
+  # Hiding the reply box does not stop requests reaching this endpoint, so the setting is
+  # enforced here.
+  def prevent_reply_to_resolved_conversation
+    return unless conversation&.resolved?
+    return if inbox.allow_messages_after_resolved
+
+    render json: { error: I18n.t('errors.conversations.resolved') }, status: :forbidden
+  end
+
+  def prevent_expired_csat_survey_update
+    return unless @message.csat_survey_expired?
+
+    error = I18n.t('errors.csat_survey.expired', count: @message.inbox.csat_response_window_days)
+    render json: { error: error, error_code: 'csat_survey_expired' }, status: :unprocessable_entity
+  end
+
   def set_conversation
-    @conversation = create_conversation if conversation.nil?
+    return if conversation.present?
+
+    @conversation = create_conversation
+    apply_labels if permitted_params[:labels].present?
+  end
+
+  def apply_labels
+    valid_labels = inbox.account.labels.where(title: permitted_params[:labels]).pluck(:title)
+    @conversation.update_labels(valid_labels) if valid_labels.present?
   end
 
   def message_finder_params
@@ -64,10 +91,21 @@ class Api::V1::Widget::MessagesController < Api::V1::Widget::BaseController
 
   def permitted_params
     # timestamp parameter is used in create conversation method
-    params.permit(:id, :before, :after, :website_token, contact: [:name, :email], message: [:content, :referer_url, :timestamp, :echo_id, :reply_to])
+    # custom_attributes and labels are applied when a new conversation is created alongside the first message
+    params.permit(
+      :id, :before, :after, :website_token,
+      contact: [:name, :email],
+      message: [:content, :referer_url, :timestamp, :echo_id, :reply_to],
+      custom_attributes: {},
+      labels: []
+    )
   end
 
   def set_message
-    @message = @web_widget.inbox.messages.find(permitted_params[:id])
+    # `conversation.messages.find` would be simpler, but `conversation` is `conversations.last`,
+    # which means a visitor with more than one open thread could not edit a message in any
+    # but their most recent one. Scoping across all of the visitor's conversations keeps the
+    # happy path correct for that future multi-conversation widget flow.
+    @message = Message.where(conversation_id: conversations.select(:id)).find(permitted_params[:id])
   end
 end

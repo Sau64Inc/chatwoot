@@ -35,7 +35,7 @@ module Integrations::Slack::SlackMessageHelper
       message_type: :outgoing,
       account_id: conversation.account_id,
       inbox_id: conversation.inbox_id,
-      content: Slack::Messages::Formatting.unescape(params[:event][:text] || ''),
+      content: formatted_message_content,
       external_source_id_slack: params[:event][:ts],
       private: private_note?,
       sender: resolved_sender,
@@ -51,7 +51,8 @@ module Integrations::Slack::SlackMessageHelper
 
   def process_attachments(attachments)
     attachments.each do |attachment|
-      tempfile = Down::NetHttp.download(attachment[:url_private], headers: { 'Authorization' => "Bearer #{integration_hook.access_token}" })
+      tempfile = Integrations::Slack::FileDownloadService.new(url: attachment[:url_private], access_token: integration_hook.access_token).perform
+      next unless tempfile
 
       attachment_params = {
         file_type: file_type(attachment),
@@ -83,7 +84,7 @@ module Integrations::Slack::SlackMessageHelper
   end
 
   def conversation
-    @conversation ||= Conversation.where(identifier: params[:event][:thread_ts]).first
+    @conversation ||= Conversation.where(account_id: integration_hook.account_id, identifier: params[:event][:thread_ts]).first
   end
 
   def resolve_slack_sender
@@ -102,6 +103,11 @@ module Integrations::Slack::SlackMessageHelper
     raise
   rescue StandardError
     [nil, nil, nil]
+  end
+
+  def formatted_message_content
+    text = Slack::Messages::Formatting.unescape(params[:event][:text] || '')
+    Integrations::Slack::EmojiFormatter.format(text)
   end
 
   def private_note?

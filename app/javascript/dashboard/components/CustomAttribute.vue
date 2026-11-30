@@ -4,7 +4,7 @@ import { required, url } from '@vuelidate/validators';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
 import MultiselectDropdown from 'shared/components/ui/MultiselectDropdown.vue';
 import HelperTextPopup from 'dashboard/components/ui/HelperTextPopup.vue';
-import { isValidURL } from '../helper/URLHelper';
+import { isSafeHttpLink } from 'shared/helpers/documentHelper';
 import { getRegexp } from 'shared/helpers/Validators';
 import { useVuelidate } from '@vuelidate/core';
 import { emitter } from 'shared/helpers/mitt';
@@ -86,11 +86,8 @@ export default {
     hasValue() {
       return this.value !== null && this.value !== '';
     },
-    urlValue() {
-      return isValidURL(this.value) ? this.value : '---';
-    },
     hrefURL() {
-      return isValidURL(this.value) ? this.value : '';
+      return isSafeHttpLink(this.value) ? this.value : '';
     },
     notAttributeTypeCheckboxAndList() {
       return !this.isAttributeTypeCheckbox && !this.isAttributeTypeList;
@@ -102,13 +99,14 @@ export default {
       return this.v$.editedValue.$error;
     },
     errorMessage() {
-      if (this.v$.editedValue.url) {
+      if (this.v$.editedValue.url?.$invalid) {
         return this.$t('CUSTOM_ATTRIBUTES.VALIDATIONS.INVALID_URL');
       }
-      if (!this.v$.editedValue.regexValidation) {
-        return this.regexCue
-          ? this.regexCue
-          : this.$t('CUSTOM_ATTRIBUTES.VALIDATIONS.INVALID_INPUT');
+      if (this.v$.editedValue.regexValidation?.$invalid) {
+        return (
+          this.regexCue ||
+          this.$t('CUSTOM_ATTRIBUTES.VALIDATIONS.INVALID_INPUT')
+        );
       }
       return this.$t('CUSTOM_ATTRIBUTES.VALIDATIONS.REQUIRED');
     },
@@ -134,9 +132,12 @@ export default {
       editedValue: {
         required,
         regexValidation: value => {
-          return !(
-            this.attributeRegex && !getRegexp(this.attributeRegex).test(value)
-          );
+          if (!this.attributeRegex || !value) return true;
+          try {
+            return getRegexp(this.attributeRegex).test(value);
+          } catch {
+            return false;
+          }
         },
       },
     };
@@ -193,7 +194,7 @@ export default {
       this.$emit('delete', this.attributeKey);
     },
     onCopy() {
-      this.$emit('copy', this.value);
+      this.$emit('copy', this.displayValue);
     },
   },
 };
@@ -272,13 +273,13 @@ export default {
         :class="{ 'is-editable': showActions }"
       >
         <a
-          v-if="isAttributeTypeLink"
+          v-if="isAttributeTypeLink && hrefURL"
           :href="hrefURL"
           target="_blank"
           rel="noopener noreferrer"
           class="group-hover:bg-n-slate-3 group-hover:dark:bg-n-solid-3 inline-block rounded-sm mb-0 break-all py-0.5 px-1"
         >
-          {{ urlValue }}
+          {{ hrefURL }}
         </a>
         <p
           v-else
@@ -335,17 +336,15 @@ export default {
 </template>
 
 <style lang="scss" scoped>
-::v-deep {
-  .selector-wrap {
-    @apply m-0 top-1;
+:deep(.selector-wrap) {
+  @apply m-0 top-1;
 
-    .selector-name {
-      @apply ml-0;
-    }
-  }
-
-  .name {
+  .selector-name {
     @apply ml-0;
   }
+}
+
+:deep(.name) {
+  @apply ml-0;
 }
 </style>

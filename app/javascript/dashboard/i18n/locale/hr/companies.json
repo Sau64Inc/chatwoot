@@ -7,6 +7,7 @@
         "NAME": "Ime",
         "DOMAIN": "Domain",
         "CREATED_AT": "Kreirano",
+        "LAST_ACTIVITY_AT": "Zadnja aktivnost",
         "CONTACTS_COUNT": "Contacts count"
       }
     },
@@ -21,8 +22,192 @@
     "LOADING": "Loading companies...",
     "UNNAMED": "Unnamed Company",
     "CONTACTS_COUNT": "{n} contact | {n} contacts",
+    "ACTIONS": {
+      "CREATE": "Dodaj tvrtku"
+    },
+    "SELECTOR": {
+      "PLACEHOLDER": "Odaberi tvrtku",
+      "CREATE_OPTION": "Dodaj „{name}”"
+    },
+    "CREATE": {
+      "TITLE": "Dodaj podatke o tvrtki",
+      "ACTIONS": {
+        "SAVE": "Dodaj tvrtku"
+      },
+      "MESSAGES": {
+        "SUCCESS": "Tvrtka je dodana.",
+        "ERROR": "Dodavanje tvrtke nije uspjelo."
+      }
+    },
+    "DETAIL": {
+      "EMPTY_STATE": {
+        "TITLE": "Tvrtka nije pronađena",
+        "SUBTITLE": "Ova je tvrtka možda uklonjena ili više nije dostupna na ovom računu."
+      },
+      "HEADER": {
+        "EDIT": "Uredi",
+        "MORE": "Prikaži više",
+        "LESS": "Prikaži manje",
+        "OPEN_COUNT": "{count} otvoren razgovor | {count} otvorenih razgovora",
+        "REFRESH_WITH_TIME": "Osvježi profil (ažurirano {time})"
+      },
+      "FACTS": {
+        "INDUSTRY": "Djelatnost",
+        "SIZE": "Zaposlenici",
+        "LOCATION": "Sjedište",
+        "ADDED": "Dodano",
+        "UNKNOWN": "Nepoznato",
+        "YES": "Da",
+        "NO": "Ne"
+      },
+      "PEOPLE": {
+        "ADD": "Dodaj",
+        "SEARCH": "Pretraži kontakte",
+        "EMPTY": "Još nema kontakata iz ove tvrtke.",
+        "NO_MATCHES": "Nijedan kontakt ne odgovara vašoj pretrazi.",
+        "DIALOG_TITLE": "Dodaj kontakte u tvrtku {name}"
+      },
+      "TABS": {
+        "CONVERSATIONS": "Razgovori",
+        "NOTES": "Bilješke",
+        "PEOPLE": "Kontakti"
+      },
+      "ACTIVITY": {
+        "TODAY": "Danas",
+        "YESTERDAY": "Jučer",
+        "SYSTEM_AUTHOR": "Sustav",
+        "EMPTY_CONVERSATIONS": "Još nema razgovora. Prikazat će se ovdje kada se jave kontakti iz ove tvrtke.",
+        "EMPTY_NOTES": "Još nema bilježaka. Ovdje će se prikazati bilješke dodane kontaktima iz ove tvrtke.",
+        "LOAD_MORE": "Učitaj više",
+        "SEARCH_NOTES": "Pretraži bilješke",
+        "NO_MATCHING_NOTES": "Nijedna bilješka ne odgovara vašoj pretrazi.",
+        "NO_MATCHING_CONVERSATIONS": "Nijedan razgovor ne odgovara ovim filtrima."
+      },
+      "EDIT": {
+        "TITLE": "Uredi tvrtku",
+        "SAVE": "Spremi promjene",
+        "DESCRIPTION": "Opis",
+        "DETAILS": "Pojedinosti",
+        "CITY": "Grad",
+        "COUNTRY": "Država",
+        "PHONE": "Telefon",
+        "SOCIAL": {
+          "TITLE": "Profili na društvenim mrežama",
+          "LINKEDIN": "LinkedIn",
+          "X": "X",
+          "FACEBOOK": "Facebook",
+          "INSTAGRAM": "Instagram",
+          "GITHUB": "GitHub",
+          "YOUTUBE": "YouTube"
+        },
+        "PLACEHOLDERS": {
+          "DOMAIN": "acme.com",
+          "INDUSTRY": "Razvoj softvera",
+          "EMPLOYEES": "51 do 200",
+          "USERNAME": "korisničko ime"
+        }
+      },
+      "ATTRIBUTES": {
+        "SEARCH_PLACEHOLDER": "Search attributes...",
+        "EMPTY_STATE": "Još nisu postavljeni dodatni atributi za tvrtke.",
+        "NO_ATTRIBUTES": "Nisu pronađeni odgovarajući atributi.",
+        "UNUSED_ATTRIBUTES": "{count} neiskorišten atribut | {count} neiskorištenih atributa",
+        "MESSAGES": {
+          "UPDATE_SUCCESS": "Atribut tvrtke je ažuriran.",
+          "UPDATE_ERROR": "Ažuriranje atributa tvrtke nije uspjelo.",
+          "DELETE_SUCCESS": "Atribut tvrtke je uklonjen.",
+          "DELETE_ERROR": "Uklanjanje atributa tvrtke nije uspjelo."
+        },
+        "TITLE": "Dodatni atributi"
+      },
+      "CONTACTS": {
+        "LOADING": "Učitavanje kontakata…",
+        "UNNAMED_CONTACT": "Kontakt bez imena",
+        "ACTIONS": {
+          "ADD": "Dodaj kontakt",
+          "REMOVE": "Ukloni kontakt"
+        },
+        "DIALOGS": {
+          "ADD": {
+            "DESCRIPTION": "Pronađite postojeći kontakt i povežite ga s ovom tvrtkom.",
+            "SEARCH_PLACEHOLDER": "Pretraži kontakte…",
+            "INITIAL": "Počnite upisivati za pretraživanje kontakata.",
+            "EMPTY": "Nisu pronađeni kontakti.",
+            "CONFIRM_TITLE": "Poveži kontakt",
+            "CONFIRM_DESCRIPTION": "Prije povezivanja provjerite i potvrdite tvrtku i kontakt.",
+            "COMPANY_LABEL": "Tvrtka",
+            "CONTACT_LABEL": "Kontakt",
+            "CURRENT_COMPANY": "Trenutačno povezano s tvrtkom {companyName}",
+            "ADD": "Poveži kontakt",
+            "CANCEL": "Odustani"
+          }
+        },
+        "MESSAGES": {
+          "ADD_SUCCESS": "Kontakt je povezan s tvrtkom.",
+          "ADD_ERROR": "Povezivanje kontakta s tvrtkom nije uspjelo.",
+          "REASSIGN_SUCCESS": "Kontakt je povezan s novom tvrtkom.",
+          "REASSIGN_ERROR": "Povezivanje kontakta s novom tvrtkom nije uspjelo.",
+          "REMOVE_SUCCESS": "Kontakt je uklonjen iz tvrtke.",
+          "REMOVE_ERROR": "Uklanjanje kontakta iz tvrtke nije uspjelo."
+        }
+      },
+      "AVATAR": {
+        "UPDATING": "Ažuriranje profilne slike tvrtke…",
+        "UPLOAD_SUCCESS": "Profilna slika tvrtke je ažurirana.",
+        "UPLOAD_ERROR": "Ažuriranje profilne slike tvrtke nije uspjelo.",
+        "DELETE_SUCCESS": "Profilna slika tvrtke je uklonjena.",
+        "DELETE_ERROR": "Uklanjanje profilne slike tvrtke nije uspjelo."
+      },
+      "PROFILE": {
+        "DESCRIPTION_PLACEHOLDER": "Dodajte kratak opis ove tvrtke",
+        "ACTIONS": {
+          "REFRESH": "Osvježi profil"
+        },
+        "MESSAGES": {
+          "UPDATE_SUCCESS": "Podaci o tvrtki su ažurirani.",
+          "UPDATE_ERROR": "Ažuriranje podataka o tvrtki nije uspjelo.",
+          "REFRESH_SUCCESS": "Profil tvrtke je osvježen.",
+          "REFRESH_ERROR": "Osvježavanje profila tvrtke nije uspjelo."
+        },
+        "FIELDS": {
+          "NAME": "Ime",
+          "DOMAIN": "Domena"
+        }
+      },
+      "DELETE": {
+        "BUTTON": "Izbriši tvrtku",
+        "TITLE": "Izbrisati tvrtku?",
+        "DESCRIPTION": "Tvrtka će se izbrisati i uklonit će se njezine poveznice sa svim povezanim kontaktima. Sami kontakti ostat će sačuvani.",
+        "DESCRIPTION_WITH_NAME": "Tvrtka {companyName} će se izbrisati i uklonit će se njezine poveznice sa svim povezanim kontaktima. Sami kontakti ostat će sačuvani.",
+        "CONFIRM": "Izbriši tvrtku",
+        "MESSAGES": {
+          "SUCCESS": "Tvrtka je izbrisana.",
+          "ERROR": "Brisanje tvrtke nije uspjelo."
+        }
+      },
+      "CONVERSATION_FILTERS": {
+        "BUTTON": "Filtriraj",
+        "BUTTON_WITH_COUNT": "Filtriraj ({count})",
+        "ANY": "Bilo koji"
+      },
+      "ENRICHMENT_UPGRADE": {
+        "TITLE": "Nadopunite profile tvrtki u paketu Business",
+        "DESCRIPTION": "Automatski popunite opis, djelatnost, broj zaposlenika, lokaciju i profile tvrtke na društvenim mrežama na temelju njezine domene. Dostupno u paketima Business i Enterprise.",
+        "UPGRADE": "Pogledaj pakete"
+      }
+    },
     "EMPTY_STATE": {
       "TITLE": "No companies found"
+    },
+    "CARD": {
+      "EMPLOYEES": "Broj zaposlenika: {count}"
+    },
+    "PAYWALL": {
+      "TITLE": "Prijeđite na viši paket za korištenje značajke Tvrtke",
+      "AVAILABLE_ON": "Značajka Tvrtke nije dostupna u besplatnom paketu.",
+      "UPGRADE_PROMPT": "Prijeđite na viši paket kako biste grupirali kontakte prema tvrtki, pregledavali sve razgovore s pojedinom tvrtkom i čuvali njezine podatke na jednom mjestu.",
+      "UPGRADE_NOW": "Nadogradi sada",
+      "CANCEL_ANYTIME": "Svoj paket možete promijeniti ili otkazati u bilo kojem trenutku"
     }
   },
   "COMPANIES_LAYOUT": {

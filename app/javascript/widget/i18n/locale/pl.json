@@ -10,9 +10,6 @@
     "MESSAGE_BUBBLE": {
       "RETRY": "Wyślij wiadomość ponownie",
       "ERROR_MESSAGE": "Nie udało się wysłać! Spróbuj ponownie"
-    },
-    "AGENT_MESSAGE": {
-      "TRANSLATING": "Trwa tłumaczenie..."
     }
   },
   "THUMBNAIL": {
@@ -62,6 +59,9 @@
   },
   "POWERED_BY": "Napędzany przez Chatwoot",
   "EMAIL_PLACEHOLDER": "Wprowadź swój adres e-mail",
+  "TRANSLATING": "Trwa tłumaczenie",
+  "VIEW_ORIGINAL": "View original",
+  "VIEW_TRANSLATION": "View translation",
   "CHAT_PLACEHOLDER": "Wpisz treść wiadomości",
   "TODAY": "Dzisiaj",
   "YESTERDAY": "Wczoraj",
@@ -109,6 +109,11 @@
     "NOT_FOUND": "Nie znaleziono emoji pasującego do wyszukiwania",
     "ARIA_LABEL": "Emoji picker"
   },
+  "EMOJI_ICON_PICKER": {
+    "SEARCH_EMOJI": "Search emoji…",
+    "FREQUENTLY_USED": "Frequently used",
+    "NO_EMOJI": "Nie znaleziono emoji pasującego do wyszukiwania"
+  },
   "CSAT": {
     "TITLE": "Oceń udzielone Ci wsparcie",
     "SUBMITTED_TITLE": "Dziękujemy za przesłanie oceny",
@@ -128,6 +133,7 @@
   "PORTAL": {
     "POPULAR_ARTICLES": "Popular Articles",
     "VIEW_ALL_ARTICLES": "Zobacz wszystkie artykuły",
+    "IFRAME_ERROR": "URL is empty or invalid. Unable to display content.",
     "IFRAME_LOAD_ERROR": "There was an error loading the article, please refresh the page and try again."
   },
   "ATTACHMENTS": {

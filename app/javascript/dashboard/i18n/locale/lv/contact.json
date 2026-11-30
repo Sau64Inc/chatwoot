@@ -3,6 +3,7 @@
     "NOT_AVAILABLE": "Nav Pieejams",
     "EMAIL_ADDRESS": "e-pasta Adrese",
     "PHONE_NUMBER": "Telefona numurs",
+    "WHATSAPP_USERNAME": "WhatsApp username",
     "IDENTIFIER": "Identifikators",
     "COPY_SUCCESSFUL": "Veiksmīgi nokopēts uz clipboard",
     "COMPANY": "Uzņēmums",
@@ -20,12 +21,16 @@
     "CALL": "Call",
     "CALL_INITIATED": "Calling the contact…",
     "CALL_FAILED": "Unable to start the call. Please try again.",
+    "WHATSAPP_CALL_PERMISSION_REQUESTED": "Sent a call permission request to the contact. Try again once they accept.",
+    "WHATSAPP_CALL_PERMISSION_PENDING": "Call permission request already sent recently. Try again once the contact accepts.",
+    "CLICK_TO_EDIT": "Click to edit",
     "VOICE_INBOX_PICKER": {
       "TITLE": "Choose a voice inbox"
     },
     "CONVERSATIONS": {
       "NO_RECORDS_FOUND": "Ar šo kontaktpersonu nav saistītas iepriekšējās sarunas.",
-      "TITLE": "Iepriekšējās Sarunas"
+      "TITLE": "Iepriekšējās Sarunas",
+      "VIEW_ALL": "View all conversations"
     },
     "LABELS": {
       "CONTACT": {
@@ -315,25 +320,6 @@
         "BLOCK_ERROR_MESSAGE": "Nevar bloķēt kontaktpersonu. Lūdzu, vēlāk mēģiniet vēlreiz.",
         "UNBLOCK_SUCCESS_MESSAGE": "Šī kontaktpersona ir veiksmīgi atbloķēta",
         "UNBLOCK_ERROR_MESSAGE": "Nevar atbloķēt kontaktpersonu. Lūdzu, vēlāk mēģiniet vēlreiz.",
-        "IMPORT_CONTACT": {
-          "TITLE": "Importēt kontaktpersonas",
-          "DESCRIPTION": "Importēt kontaktpersonas, izmantojot CSV failu.",
-          "DOWNLOAD_LABEL": "Lejupielādēt csv paraugu.",
-          "LABEL": "CSV Fails:",
-          "CHOOSE_FILE": "Izvēlēties failu",
-          "CHANGE": "Mainīt",
-          "CANCEL": "Atcelt",
-          "IMPORT": "Importēt",
-          "SUCCESS_MESSAGE": "Kad importēšana būs pabeigta, jūs saņemsiet paziņojumu pa e-pastu.",
-          "ERROR_MESSAGE": "Radās kļūda. Lūdzu, mēģiniet vēlreiz"
-        },
-        "EXPORT_CONTACT": {
-          "TITLE": "Eksportēt kontaktpersonas",
-          "DESCRIPTION": "Ātri eksportējiet csv failu ar visaptverošu informāciju par jūsu kontaktpersonām",
-          "CONFIRM": "Eksportēt",
-          "SUCCESS_MESSAGE": "Notiek eksportēšana, Jūs saņemsit paziņojumu pa e-pastu, kad eksporta fails būs gatavs lejupielādei.",
-          "ERROR_MESSAGE": "Radās kļūda. Lūdzu, mēģiniet vēlreiz"
-        },
         "SORT_BY": {
           "LABEL": "Kārtot pēc",
           "OPTIONS": {
@@ -385,6 +371,7 @@
       "IDENTIFIER": "Identifikators",
       "COUNTRY": "Valsts",
       "CITY": "Pilsēta",
+      "COMPANY": "Uzņēmums",
       "CREATED_AT": "Izveidots plkst",
       "LAST_ACTIVITY": "Pēdējā darbība",
       "REFERER_LINK": "Atsauces saite",
@@ -399,6 +386,8 @@
       },
       "TITLE": "Filtrēt kontaktpersonas",
       "EDIT_SEGMENT": "Rediģēt segmentu",
+      "INVALID_SEGMENT": "This segment has an invalid filter. Edit the segment to fix it.",
+      "LOAD_ERROR": "Could not load filtered contacts. Try again.",
       "SEGMENT": {
         "LABEL": "Segmenta nosaukums",
         "INPUT_PLACEHOLDER": "Ievadiet segmenta nosaukumu"
@@ -457,6 +446,9 @@
           "INSTAGRAM": {
             "PLACEHOLDER": "Pievienot Instagram"
           },
+          "WHATSAPP": {
+            "PLACEHOLDER": "Add WhatsApp"
+          },
           "TELEGRAM": {
             "PLACEHOLDER": "Add Telegram"
           },
@@ -506,6 +498,7 @@
         "ATTRIBUTES": "Atribūti",
         "HISTORY": "Vēsture",
         "NOTES": "Piezīmes",
+        "MEDIA": "Media",
         "MERGE": "Apvienot"
       },
       "HISTORY": {
@@ -581,8 +574,11 @@
   },
   "CONTACTS_BULK_ACTIONS": {
     "ASSIGN_LABELS": "Piešķirt Etiķetes",
+    "REMOVE_LABELS": "Remove Labels",
     "ASSIGN_LABELS_SUCCESS": "Etiķetes ir veiksmīgi piešķirtas.",
     "ASSIGN_LABELS_FAILED": "Failed to assign labels",
+    "REMOVE_LABELS_SUCCESS": "Labels removed successfully.",
+    "REMOVE_LABELS_FAILED": "Failed to remove labels",
     "DESCRIPTION": "Select the labels you want to add to the selected contacts.",
     "NO_LABELS_FOUND": "No labels available yet.",
     "SELECTED_COUNT": "Atlasīti {count}",
@@ -603,6 +599,9 @@
   "COMPOSE_NEW_CONVERSATION": {
     "CONTACT_SEARCH": {
       "ERROR_MESSAGE": "Mēs nevarējām pabeigt meklēšanu. Lūdzu, mēģiniet vēlreiz."
+    },
+    "CONTACT_CREATE": {
+      "ERROR_MESSAGE": "We couldn’t create the contact. Please try again."
     },
     "FORM": {
       "GO_TO_CONVERSATION": "Apskatīt",

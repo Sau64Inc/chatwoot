@@ -10,9 +10,6 @@
     "MESSAGE_BUBBLE": {
       "RETRY": "Trimiteți din nou un mesaj",
       "ERROR_MESSAGE": "Nu s-a putut trimite! Încearcă din nou"
-    },
-    "AGENT_MESSAGE": {
-      "TRANSLATING": "Se traduce..."
     }
   },
   "THUMBNAIL": {
@@ -62,6 +59,9 @@
   },
   "POWERED_BY": "Oferit de Chatwoot",
   "EMAIL_PLACEHOLDER": "Te rugăm să introduci adresa de e-mail",
+  "TRANSLATING": "Se traduce",
+  "VIEW_ORIGINAL": "View original",
+  "VIEW_TRANSLATION": "View translation",
   "CHAT_PLACEHOLDER": "Scrie mesajul tău",
   "TODAY": "Astăzi",
   "YESTERDAY": "Ieri",
@@ -109,6 +109,11 @@
     "NOT_FOUND": "Niciun emoji nu corespunde căutării tale",
     "ARIA_LABEL": "Emoji picker"
   },
+  "EMOJI_ICON_PICKER": {
+    "SEARCH_EMOJI": "Search emoji…",
+    "FREQUENTLY_USED": "Frequently used",
+    "NO_EMOJI": "Niciun emoji nu corespunde căutării tale"
+  },
   "CSAT": {
     "TITLE": "Evaluează conversația ta",
     "SUBMITTED_TITLE": "Vă mulțumim pentru trimiterea de rating",
@@ -128,6 +133,7 @@
   "PORTAL": {
     "POPULAR_ARTICLES": "Popular Articles",
     "VIEW_ALL_ARTICLES": "Vezi toate articolele",
+    "IFRAME_ERROR": "URL is empty or invalid. Unable to display content.",
     "IFRAME_LOAD_ERROR": "There was an error loading the article, please refresh the page and try again."
   },
   "ATTACHMENTS": {

@@ -10,9 +10,6 @@
     "MESSAGE_BUBBLE": {
       "RETRY": "Siųsti žinutę dar kartą",
       "ERROR_MESSAGE": "Nepavyko išsiųsti! bandykite dar kartą"
-    },
-    "AGENT_MESSAGE": {
-      "TRANSLATING": "Verčiama..."
     }
   },
   "THUMBNAIL": {
@@ -62,6 +59,9 @@
   },
   "POWERED_BY": "Parengta pagal Chatwoot",
   "EMAIL_PLACEHOLDER": "Prašau įveskite jūsų el. paštą",
+  "TRANSLATING": "Verčiama",
+  "VIEW_ORIGINAL": "View original",
+  "VIEW_TRANSLATION": "View translation",
   "CHAT_PLACEHOLDER": "Parašykite pranešimą",
   "TODAY": "Šiandien",
   "YESTERDAY": "Vakar",
@@ -109,6 +109,11 @@
     "NOT_FOUND": "Jūsų paieška neatitinka jokių jaustukų",
     "ARIA_LABEL": "Jaustukų pasirinkimas"
   },
+  "EMOJI_ICON_PICKER": {
+    "SEARCH_EMOJI": "Search emoji…",
+    "FREQUENTLY_USED": "Frequently used",
+    "NO_EMOJI": "Jūsų paieška neatitinka jokių emodži"
+  },
   "CSAT": {
     "TITLE": "Įvertinkite savo pokalbį",
     "SUBMITTED_TITLE": "Dėkojame, kad pateikėte įvertinimą",
@@ -128,6 +133,7 @@
   "PORTAL": {
     "POPULAR_ARTICLES": "Populiarūs straipsniai",
     "VIEW_ALL_ARTICLES": "Žiūrėti visus straipsnius",
+    "IFRAME_ERROR": "URL is empty or invalid. Unable to display content.",
     "IFRAME_LOAD_ERROR": "Įkeliant straipsnį įvyko klaida. Atnaujinkite puslapį ir bandykite dar kartą."
   },
   "ATTACHMENTS": {

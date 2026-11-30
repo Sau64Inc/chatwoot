@@ -10,9 +10,6 @@
     "MESSAGE_BUBBLE": {
       "RETRY": "Kirim pesan lagi",
       "ERROR_MESSAGE": "Tidak dapat mengirim, coba lagi"
-    },
-    "AGENT_MESSAGE": {
-      "TRANSLATING": "Sedang menerjemahkan..."
     }
   },
   "THUMBNAIL": {
@@ -62,6 +59,9 @@
   },
   "POWERED_BY": "Powered by Chatwoot",
   "EMAIL_PLACEHOLDER": "Masukkan email Anda",
+  "TRANSLATING": "Sedang menerjemahkan",
+  "VIEW_ORIGINAL": "Lihat asli",
+  "VIEW_TRANSLATION": "View translation",
   "CHAT_PLACEHOLDER": "Ketik pesan Anda",
   "TODAY": "Hari ini",
   "YESTERDAY": "Kemarin",
@@ -109,6 +109,11 @@
     "NOT_FOUND": "Tidak ada emoji yang cocok dengan penelusuran anda",
     "ARIA_LABEL": "Emoji picker"
   },
+  "EMOJI_ICON_PICKER": {
+    "SEARCH_EMOJI": "Search emoji…",
+    "FREQUENTLY_USED": "Frequently used",
+    "NO_EMOJI": "Tidak ditemukan emoji yang sesuai dengan pencarian Anda"
+  },
   "CSAT": {
     "TITLE": "Nilai percakapan anda",
     "SUBMITTED_TITLE": "Terima kasih telah mengirimkan penilaian",
@@ -128,6 +133,7 @@
   "PORTAL": {
     "POPULAR_ARTICLES": "Artikel Populer",
     "VIEW_ALL_ARTICLES": "Lihat semua artikel",
+    "IFRAME_ERROR": "URL is empty or invalid. Unable to display content.",
     "IFRAME_LOAD_ERROR": "Terjadi kesalahan saat memuat artikel, harap muat ulang halaman dan coba lagi."
   },
   "ATTACHMENTS": {

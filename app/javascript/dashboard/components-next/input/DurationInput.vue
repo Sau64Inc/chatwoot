@@ -8,9 +8,19 @@ const props = defineProps({
   min: { type: Number, default: 0 },
   max: { type: Number, default: Infinity },
   disabled: { type: Boolean, default: false },
+  // The units offered; a value stored in whole hours leaves out minutes
+  units: { type: Array, default: () => Object.values(DURATION_UNITS) },
 });
 
 const { t } = useI18n();
+const unitOptions = computed(() => {
+  const labels = {
+    [DURATION_UNITS.MINUTES]: t('DURATION_INPUT.MINUTES'),
+    [DURATION_UNITS.HOURS]: t('DURATION_INPUT.HOURS'),
+    [DURATION_UNITS.DAYS]: t('DURATION_INPUT.DAYS'),
+  };
+  return props.units.map(value => ({ value, label: labels[value] }));
+});
 const duration = defineModel('modelValue', { type: Number, default: null });
 const unit = defineModel('unit', {
   type: String,
@@ -19,6 +29,8 @@ const unit = defineModel('unit', {
     return Object.values(DURATION_UNITS).includes(value);
   },
 });
+
+let hasTypedValue = false;
 
 const convertToMinutes = newValue => {
   if (unit.value === DURATION_UNITS.MINUTES) {
@@ -32,6 +44,7 @@ const convertToMinutes = newValue => {
 
 const transformedValue = computed({
   get() {
+    if (duration.value == null) return null;
     if (unit.value === DURATION_UNITS.MINUTES) return duration.value;
     if (unit.value === DURATION_UNITS.HOURS)
       return Math.floor(duration.value / 60);
@@ -41,11 +54,22 @@ const transformedValue = computed({
     return 0;
   },
   set(newValue) {
-    let minuteValue = convertToMinutes(newValue);
-
-    duration.value = Math.min(Math.max(minuteValue, props.min), props.max);
+    hasTypedValue = true;
+    if (newValue == null || newValue === '') {
+      duration.value = null;
+      return;
+    }
+    duration.value = convertToMinutes(newValue);
   },
 });
+
+// Clamp only what the user typed, so a saved value outside the range survives focus and blur
+const normalizeDuration = () => {
+  if (!hasTypedValue || duration.value == null) return;
+
+  hasTypedValue = false;
+  duration.value = Math.min(Math.max(duration.value, props.min), props.max);
+};
 
 // when unit is changed set the nearest value to that unit
 // so if the minute is set to 900, and the user changes the unit to "days"
@@ -53,6 +77,7 @@ const transformedValue = computed({
 // this might create some confusion, especially when saving
 // this watcher fixes it by rounding the duration basically, to the nearest unit value
 watch(unit, () => {
+  if (duration.value == null) return;
   let adjustedValue = convertToMinutes(transformedValue.value);
   duration.value = Math.min(Math.max(adjustedValue, props.min), props.max);
 });
@@ -66,20 +91,20 @@ watch(unit, () => {
     :disabled="disabled"
     :placeholder="t('DURATION_INPUT.PLACEHOLDER')"
     class="flex-grow w-full disabled:"
+    @blur="normalizeDuration"
+    @keydown.enter="normalizeDuration"
   />
   <select
     v-model="unit"
     :disabled="disabled"
     class="mb-0 text-sm disabled:outline-n-weak disabled:opacity-40"
   >
-    <option :value="DURATION_UNITS.MINUTES">
-      {{ t('DURATION_INPUT.MINUTES') }}
-    </option>
-    <option :value="DURATION_UNITS.HOURS">
-      {{ t('DURATION_INPUT.HOURS') }}
-    </option>
-    <option :value="DURATION_UNITS.DAYS">
-      {{ t('DURATION_INPUT.DAYS') }}
+    <option
+      v-for="option in unitOptions"
+      :key="option.value"
+      :value="option.value"
+    >
+      {{ option.label }}
     </option>
   </select>
 </template>
