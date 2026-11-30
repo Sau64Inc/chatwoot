@@ -25,6 +25,7 @@
   docker compose -f docker-compose-managernow.yaml build base rails  # if Gemfile/Dockerfile changed
   docker compose -f docker-compose-managernow.yaml up -d
   docker compose -f docker-compose-managernow.yaml exec rails bundle exec rails db:migrate
+  docker compose -f docker-compose-managernow.yaml exec vite pnpm build:sdk  # the packs volume keeps a stale widget SDK otherwise
   ```
 - **Restart after code changes**: Source code is mounted via volumes, so a restart is enough:
   ```bash
