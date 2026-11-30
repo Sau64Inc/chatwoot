@@ -8166,8 +8166,8 @@
         "tags": [
           "Messages"
         ],
-        "operationId": "update-message-status",
-        "summary": "Update message status",
+        "operationId": "update-a-conversation-message",
+        "summary": "Update a message",
         "security": [
           {
             "userBearerAuth": []
@@ -8176,30 +8176,38 @@
             "userApiKey": []
           }
         ],
-        "description": "Updates the delivery status of a single message. Available only for messages in\nAPI channel inboxes, where your own system is responsible for delivering messages\nand reporting what happened. Use this to push `sent`, `delivered`, and `read`\nreceipts into Chatwoot, for example, to mark an agent's message as read when the\nend user views it in your client, so the agent sees the read indicator on the\nmessage.\n\nA message already marked `read` cannot be moved back to `delivered`. When\nreporting a failure, include `external_error` with the reason, which is shown to\nthe agent along with the failed indicator.\n",
+        "description": "Update a message in a conversation. You can update the message content and content attributes, remove its attachments, or report its delivery status.\n\nStatus updates are available only for messages in API channel inboxes, where your own system delivers messages and reports what happened. A message already marked `read` cannot be moved back to `delivered`. When reporting a failure, include `external_error` with the reason, which is shown to the agent along with the failed indicator.\n\nAll parameters are optional. `remove_attachments` defaults to false.\n",
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "required": [
-                  "status"
-                ],
-                "properties": {
-                  "status": {
-                    "type": "string",
-                    "enum": [
-                      "sent",
-                      "delivered",
-                      "read",
-                      "failed"
-                    ],
-                    "description": "The new status of the message"
-                  },
-                  "external_error": {
-                    "type": "string",
-                    "description": "Error description, stored only when status is failed"
+                "$ref": "#/components/schemas/conversation_message_update_payload"
+              },
+              "examples": {
+                "update_content": {
+                  "summary": "Update message content",
+                  "value": {
+                    "content": "This is the updated message content"
+                  }
+                },
+                "remove_attachments": {
+                  "summary": "Remove all attachments from a message",
+                  "value": {
+                    "remove_attachments": true
+                  }
+                },
+                "update_status": {
+                  "summary": "Update message status (API inboxes only)",
+                  "value": {
+                    "status": "delivered"
+                  }
+                },
+                "combined": {
+                  "summary": "Update content and remove attachments",
+                  "value": {
+                    "content": "Updated message without attachments",
+                    "remove_attachments": true
                   }
                 }
               }
@@ -8235,7 +8243,7 @@
             }
           },
           "403": {
-            "description": "The message does not belong to an API channel inbox",
+            "description": "A status update was requested for a message outside an API channel inbox",
             "content": {
               "application/json": {
                 "schema": {
@@ -14295,6 +14303,53 @@
                 }
               }
             }
+          }
+        }
+      },
+      "conversation_message_update_payload": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "The content of the message",
+            "example": "Updated message content"
+          },
+          "content_attributes": {
+            "type": "object",
+            "description": "Additional attributes for the message content. These are merged with existing content_attributes.",
+            "additionalProperties": true,
+            "example": {
+              "items": [
+                {
+                  "title": "Option 1",
+                  "value": "1"
+                },
+                {
+                  "title": "Option 2",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "The delivery status of the message (only for API inboxes)",
+            "enum": [
+              "sent",
+              "delivered",
+              "read",
+              "failed"
+            ],
+            "example": "delivered"
+          },
+          "external_error": {
+            "type": "string",
+            "description": "Error description, stored only when status is failed"
+          },
+          "remove_attachments": {
+            "type": "boolean",
+            "description": "If true, deletes all attachments from the message. Defaults to false.",
+            "example": false
           }
         }
       },
