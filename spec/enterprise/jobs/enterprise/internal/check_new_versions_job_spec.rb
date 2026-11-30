@@ -5,6 +5,10 @@ RSpec.describe Internal::CheckNewVersionsJob do
 
   let(:reconsile_premium_config_service) { instance_double(Internal::ReconcilePlanConfigService) }
 
+  around do |example|
+    with_modified_env(LOCK_PRICING_PLAN: nil) { example.run }
+  end
+
   before do
     allow(Internal::ReconcilePlanConfigService).to receive(:new).and_return(reconsile_premium_config_service)
     allow(reconsile_premium_config_service).to receive(:perform)
@@ -75,6 +79,29 @@ RSpec.describe Internal::CheckNewVersionsJob do
       job
 
       expect(ChatwootHub.subscription_status).to be_nil
+    end
+  end
+
+  context 'when LOCK_PRICING_PLAN is set' do
+    around do |example|
+      with_modified_env(LOCK_PRICING_PLAN: 'true') { example.run }
+    end
+
+    before do
+      InstallationConfig.create!(name: 'INSTALLATION_PRICING_PLAN', value: 'enterprise', locked: true)
+      InstallationConfig.create!(name: 'INSTALLATION_SUBSCRIPTION_STATUS', value: 'active', locked: true)
+      allow(ChatwootHub).to receive(:sync_with_hub).and_return(
+        { 'version' => '1.2.3', 'plan' => 'community', 'plan_quantity' => 0, 'subscription_status' => 'past_due',
+          'chatwoot_support_website_token' => '123' }
+      )
+    end
+
+    it 'keeps the local plan and subscription status but still syncs the support settings' do
+      job
+
+      expect(InstallationConfig.find_by(name: 'INSTALLATION_PRICING_PLAN').value).to eq 'enterprise'
+      expect(ChatwootHub.subscription_status).to eq 'active'
+      expect(InstallationConfig.find_by(name: 'CHATWOOT_SUPPORT_WEBSITE_TOKEN').value).to eq '123'
     end
   end
 end
