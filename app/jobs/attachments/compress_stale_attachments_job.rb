@@ -30,11 +30,25 @@ class Attachments::CompressStaleAttachmentsJob < ApplicationJob
 
   private
 
-  def enabled? = ActiveModel::Type::Boolean.new.cast(ENV.fetch('ATTACHMENT_COMPRESSION_ENABLED', 'false'))
-  def stale_after_days = ENV.fetch('ATTACHMENT_COMPRESSION_AFTER_DAYS', '30').to_i
-  def batch_limit = ENV.fetch('ATTACHMENT_COMPRESSION_BATCH', '2000').to_i
-  def max_dimension = ENV.fetch('ATTACHMENT_IMAGE_MAX_DIMENSION', '1600').to_i
-  def quality = ENV.fetch('ATTACHMENT_IMAGE_QUALITY', '75').to_i
+  def enabled?
+    ActiveModel::Type::Boolean.new.cast(ENV.fetch('ATTACHMENT_COMPRESSION_ENABLED', 'false'))
+  end
+
+  def stale_after_days
+    ENV.fetch('ATTACHMENT_COMPRESSION_AFTER_DAYS', '30').to_i
+  end
+
+  def batch_limit
+    ENV.fetch('ATTACHMENT_COMPRESSION_BATCH', '2000').to_i
+  end
+
+  def max_dimension
+    ENV.fetch('ATTACHMENT_IMAGE_MAX_DIMENSION', '1600').to_i
+  end
+
+  def quality
+    ENV.fetch('ATTACHMENT_IMAGE_QUALITY', '75').to_i
+  end
 
   def pending(types, shards, shard)
     scope = Attachment.joins(:file_blob)
@@ -47,22 +61,24 @@ class Attachments::CompressStaleAttachmentsJob < ApplicationJob
 
   def compress(attachment)
     blob = attachment.file.blob
-    # An empty file (failed upload) has nothing to shrink and never will.
-    return skip(attachment) unless blob.byte_size.positive? && blob.service.exist?(blob.key)
+    return skip(attachment) unless compressible?(blob)
 
     output = compressed_file(blob)
     saved = blob.byte_size - output.size
     return skip(attachment) if saved < blob.byte_size * MIN_GAIN
 
     replace(attachment, blob, output) unless @dry_run
-    record(blob.video? ? :videos : :images, saved)
+    record(blob, saved)
   rescue StandardError => e
-    @stats[:errors] += 1
-    Rails.logger.error("[compression] attachment #{attachment.id}: #{e.class} #{e.message}")
-    record_failure(attachment, e) unless @dry_run
+    handle_failure(attachment, e)
   ensure
     output&.close!
     log_progress
+  end
+
+  # An empty file (failed upload) has nothing to shrink and never will.
+  def compressible?(blob)
+    blob.byte_size.positive? && blob.service.exist?(blob.key)
   end
 
   def replace(attachment, blob, output)
@@ -97,6 +113,12 @@ class Attachments::CompressStaleAttachmentsJob < ApplicationJob
     attachment.update!(meta: marked_meta(attachment)) unless @dry_run
   end
 
+  def handle_failure(attachment, error)
+    @stats[:errors] += 1
+    Rails.logger.error("[compression] attachment #{attachment.id}: #{error.class} #{error.message}")
+    record_failure(attachment, error) unless @dry_run
+  end
+
   # Counted rather than marked on the first error: a missing binary or a full disk fails every
   # file for a night and must not shelve them all. Reloaded first because a failed replace
   # leaves unsaved changes on the record that update! would otherwise persist.
@@ -108,10 +130,12 @@ class Attachments::CompressStaleAttachmentsJob < ApplicationJob
     attachment.update!(meta: meta)
   end
 
-  def marked_meta(attachment) = attachment.meta.except(ATTEMPTS, LAST_ERROR).merge(MARKER => Time.current.iso8601)
+  def marked_meta(attachment)
+    attachment.meta.except(ATTEMPTS, LAST_ERROR).merge(MARKER => Time.current.iso8601)
+  end
 
-  def record(kind, saved)
-    @stats[kind] += 1
+  def record(blob, saved)
+    @stats[blob.video? ? :videos : :images] += 1
     @stats[:freed] += [saved, 0].max
   end
 
