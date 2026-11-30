@@ -142,10 +142,6 @@ class Messages::MessageBuilder
     @params[:external_created_at].present? ? { external_created_at: @params[:external_created_at] } : {}
   end
 
-  def automation_rule_id
-    @automation_rule.present? ? { content_attributes: { automation_rule_id: @automation_rule } } : {}
-  end
-
   def merged_content_attributes
     attrs = content_attributes.dup
     attrs[:automation_rule_id] = @automation_rule if @automation_rule.present?
